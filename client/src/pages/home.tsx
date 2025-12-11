@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Bot, Calendar, BarChart3, ArrowRight, CheckCircle2, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
-import heroImage from "@assets/generated_images/modern_real_estate_technology_hero_background.png";
+import heroBg from "@assets/generated_images/modern_glass_office_building_hero_background.png";
+import robotImage from "@assets/generated_images/cute_3d_robot_character.png";
 
 export default function Home() {
   const fadeIn = {
@@ -16,23 +17,46 @@ export default function Home() {
     visible: { transition: { staggerChildren: 0.2 } }
   };
 
+  // Animation for the floating robot
+  const floatAnimation = {
+    animate: {
+      y: [0, -15, 0],
+      rotate: [0, 2, 0, -2, 0],
+      transition: {
+        duration: 4,
+        repeat: Infinity
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative pt-20 pb-32 overflow-hidden">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <section className="relative min-h-[90vh] flex items-center pt-20 pb-20 overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute inset-0 -z-20">
+            <img 
+              src={heroBg} 
+              alt="Modern Office Building" 
+              className="w-full h-full object-cover"
+            />
+          </div>
+          
+          {/* Gradient Overlay for Readability */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/30"></div>
+
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
               <motion.div 
-                className="lg:w-1/2 space-y-8"
+                className="lg:w-1/2 space-y-8 text-white"
                 initial="hidden"
                 animate="visible"
                 variants={stagger}
               >
-                <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent font-medium text-sm">
+                <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white font-medium text-sm">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
@@ -40,58 +64,84 @@ export default function Home() {
                   AI-Powered Real Estate
                 </motion.div>
                 
-                <motion.h1 variants={fadeIn} className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-foreground leading-[1.1]">
+                <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-[1.1] drop-shadow-lg">
                   Automate Sales. <br/>
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Close More Deals.</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Close More Deals.</span>
                 </motion.h1>
                 
-                <motion.p variants={fadeIn} className="text-xl text-muted-foreground max-w-lg leading-relaxed">
+                <motion.p variants={fadeIn} className="text-xl text-slate-200 max-w-lg leading-relaxed drop-shadow-md">
                   Luzza helps real estate agencies automate customer qualification, manage broker schedules, and track every opportunity with intelligent CRM.
                 </motion.p>
                 
                 <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-8 h-12 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-                    Start Free Trial <ArrowRight className="ml-2 h-4 w-4" />
+                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white border-none font-semibold rounded-full px-8 h-14 text-lg shadow-xl shadow-primary/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
+                    Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                  <Button size="lg" variant="outline" className="border-primary/20 hover:bg-primary/5 font-semibold rounded-full px-8 h-12">
+                  <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 font-semibold rounded-full px-8 h-14 text-lg">
                     Book Demo
                   </Button>
                 </motion.div>
                 
-                <motion.div variants={fadeIn} className="pt-4 flex items-center gap-8 text-sm text-muted-foreground">
+                <motion.div variants={fadeIn} className="pt-4 flex items-center gap-8 text-sm text-slate-300 font-medium">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-primary" /> No credit card required
+                    <CheckCircle2 className="h-4 w-4 text-accent" /> No credit card required
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-primary" /> 14-day free trial
+                    <CheckCircle2 className="h-4 w-4 text-accent" /> 14-day free trial
                   </div>
                 </motion.div>
               </motion.div>
 
+              {/* 3D Robot Container */}
               <motion.div 
-                className="lg:w-1/2 relative"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
+                className="lg:w-5/12 relative flex justify-center lg:justify-end"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-                   <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent mix-blend-overlay z-10"></div>
-                   <img 
-                     src={heroImage} 
-                     alt="Luzza Dashboard Interface" 
-                     className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
-                   />
-                </div>
-                {/* Floating Badge */}
-                <div className="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-3 animate-bounce-slow">
-                  <div className="bg-green-100 p-2 rounded-full">
-                    <MessageSquare className="h-5 w-5 text-green-600" />
+                <motion.div 
+                  variants={floatAnimation}
+                  animate="animate"
+                  className="relative z-10"
+                >
+                  {/* Robot Image with Glow Effect */}
+                  <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                    <div className="absolute inset-0 bg-blue-500/30 rounded-full blur-[60px] animate-pulse"></div>
+                    <div className="relative overflow-hidden rounded-[2rem] border-4 border-white/20 shadow-2xl bg-white/5 backdrop-blur-sm">
+                        <img 
+                          src={robotImage} 
+                          alt="AI Assistant Robot" 
+                          className="w-full h-full object-cover"
+                        />
+                    </div>
+                    
+                    {/* Chat Bubble Interaction */}
+                    <motion.div 
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 1, duration: 0.5 }}
+                      className="absolute -left-12 top-10 bg-white dark:bg-slate-800 text-slate-900 dark:text-white p-4 rounded-2xl rounded-tr-none shadow-xl border border-slate-100 dark:border-slate-700 max-w-[200px]"
+                    >
+                      <p className="text-sm font-medium">Hi! I found 3 new qualified leads for you today. 🚀</p>
+                    </motion.div>
+
+                    {/* Stats Card Interaction */}
+                    <motion.div 
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 1.5, duration: 0.5 }}
+                      className="absolute -right-6 bottom-10 bg-white/90 backdrop-blur-md dark:bg-slate-800/90 p-4 rounded-xl shadow-xl border border-white/50 flex items-center gap-3"
+                    >
+                      <div className="bg-green-100 p-2 rounded-full">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Conversion</p>
+                        <p className="font-bold text-sm text-foreground">+24% This Week</p>
+                      </div>
+                    </motion.div>
                   </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">New Lead Qualified</p>
-                    <p className="font-bold text-sm">Meeting Scheduled</p>
-                  </div>
-                </div>
+                </motion.div>
               </motion.div>
             </div>
           </div>

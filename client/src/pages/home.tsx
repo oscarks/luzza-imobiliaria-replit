@@ -1,8 +1,8 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Bot, Calendar, BarChart3, ArrowRight, CheckCircle2, MessageSquare } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
+import { Bot, Calendar, BarChart3, ArrowRight, CheckCircle2, MessageSquare, Check } from "lucide-react";
 import { motion } from "framer-motion";
 import heroBg from "@assets/generated_images/modern_glass_office_building_hero_background.png";
 import robotImage from "@assets/generated_images/cute_3d_robot_character.png";
@@ -197,6 +197,125 @@ export default function Home() {
                     Track every interaction, visualize your sales pipeline, and never let a potential deal slip through the cracks again.
                   </p>
                 </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing Section */}
+        <section id="pricing" className="py-24 bg-background relative overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
+                Simple, transparent <span className="text-primary">pricing</span>
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Choose the plan that fits your agency size. No hidden fees.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {/* Starter Plan */}
+              <Card className="border shadow-sm hover:shadow-md transition-shadow relative bg-card">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-bold">Starter</CardTitle>
+                  <CardDescription>Perfect for solo brokers</CardDescription>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold">$49</span>
+                    <span className="text-muted-foreground">/month</span>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> 1 User Seat
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> Basic CRM
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> Calendar Sync
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> 100 AI SDR Conversations
+                    </li>
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <Button variant="outline" className="w-full">Get Started</Button>
+                </CardFooter>
+              </Card>
+
+              {/* Professional Plan */}
+              <Card className="border-primary border-2 shadow-xl relative bg-card scale-105 z-10">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
+                  MOST POPULAR
+                </div>
+                <CardHeader>
+                  <CardTitle className="text-2xl font-bold">Professional</CardTitle>
+                  <CardDescription>For growing teams</CardDescription>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold">$99</span>
+                    <span className="text-muted-foreground">/month</span>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    <li className="flex items-center gap-2 text-sm text-foreground font-medium">
+                      <Check className="h-4 w-4 text-primary" /> Up to 5 User Seats
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-foreground font-medium">
+                      <Check className="h-4 w-4 text-primary" /> Advanced CRM & Pipeline
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-foreground font-medium">
+                      <Check className="h-4 w-4 text-primary" /> 2-Way Calendar Sync
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-foreground font-medium">
+                      <Check className="h-4 w-4 text-primary" /> Unlimited AI SDR Conversations
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-foreground font-medium">
+                      <Check className="h-4 w-4 text-primary" /> Performance Analytics
+                    </li>
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <Button className="w-full bg-primary hover:bg-primary/90">Start Free Trial</Button>
+                </CardFooter>
+              </Card>
+
+              {/* Agency Plan */}
+              <Card className="border shadow-sm hover:shadow-md transition-shadow relative bg-card">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-bold">Agency</CardTitle>
+                  <CardDescription>For large organizations</CardDescription>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold">$299</span>
+                    <span className="text-muted-foreground">/month</span>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> Unlimited Seats
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> Custom CRM Fields
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> Priority Support
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> API Access
+                    </li>
+                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary" /> White Labeling
+                    </li>
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <Button variant="outline" className="w-full">Contact Sales</Button>
+                </CardFooter>
               </Card>
             </div>
           </div>

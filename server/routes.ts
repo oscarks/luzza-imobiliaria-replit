@@ -1,13 +1,156 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertLeadSchema, insertAppointmentSchema, insertConversationSchema } from "@shared/schema";
+import { insertLeadSchema, insertAppointmentSchema, insertConversationSchema, signupSchema } from "@shared/schema";
+import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
+import * as bcrypt from "crypto";
+
+function hashPassword(password: string): string {
+  return bcrypt.createHash('sha256').update(password).digest('hex');
+}
+
+const PLAN_PRICES: Record<string, { monthly: number; name: string }> = {
+  starter: { monthly: 9700, name: 'Starter' },
+  professional: { monthly: 19700, name: 'Professional' },
+  enterprise: { monthly: 49700, name: 'Enterprise' },
+};
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  
+
+  app.get("/api/stripe/publishable-key", async (_req, res) => {
+    try {
+      const publishableKey = await getStripePublishableKey();
+      res.json({ publishableKey });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get Stripe key" });
+    }
+  });
+
+  app.post("/api/signup", async (req, res) => {
+    try {
+      const validatedData = signupSchema.parse(req.body);
+      
+      const existingEmail = await storage.getUserByEmail(validatedData.email);
+      if (existingEmail) {
+        return res.status(400).json({ error: "Email already registered" });
+      }
+
+      const existingUsername = await storage.getUserByUsername(validatedData.username);
+      if (existingUsername) {
+        return res.status(400).json({ error: "Username already taken" });
+      }
+
+      const stripe = await getUncachableStripeClient();
+
+      const customer = await stripe.customers.create({
+        email: validatedData.email,
+        name: validatedData.username,
+        metadata: { plan: validatedData.plan },
+      });
+
+      const user = await storage.createUser({
+        username: validatedData.username,
+        email: validatedData.email,
+        password: hashPassword(validatedData.password),
+      });
+
+      await storage.updateUserStripeInfo(user.id, {
+        stripeCustomerId: customer.id,
+        plan: validatedData.plan,
+      });
+
+      const planInfo = PLAN_PRICES[validatedData.plan];
+      
+      const product = await stripe.products.create({
+        name: `Luzza ${planInfo.name}`,
+        metadata: { plan: validatedData.plan },
+      });
+
+      const price = await stripe.prices.create({
+        product: product.id,
+        unit_amount: planInfo.monthly,
+        currency: 'brl',
+        recurring: { interval: 'month' },
+      });
+
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const session = await stripe.checkout.sessions.create({
+        customer: customer.id,
+        payment_method_types: ['card'],
+        line_items: [{ price: price.id, quantity: 1 }],
+        mode: 'subscription',
+        success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}/signup?canceled=true`,
+        metadata: { userId: user.id, plan: validatedData.plan },
+      });
+
+      res.json({ 
+        checkoutUrl: session.url,
+        userId: user.id,
+      });
+    } catch (error: any) {
+      console.error('Signup error:', error);
+      res.status(400).json({ error: error.message || "Signup failed" });
+    }
+  });
+
+  app.get("/api/checkout/success", async (req, res) => {
+    try {
+      const sessionId = req.query.session_id as string;
+      if (!sessionId) {
+        return res.status(400).json({ error: "Missing session_id" });
+      }
+
+      const stripe = await getUncachableStripeClient();
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+
+      if (session.payment_status === 'paid' && session.metadata?.userId) {
+        await storage.updateUserStripeInfo(session.metadata.userId, {
+          stripeSubscriptionId: session.subscription as string,
+        });
+      }
+
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to process checkout" });
+    }
+  });
+
+  app.get("/api/products-with-prices", async (_req, res) => {
+    try {
+      const rows = await storage.listProductsWithPrices();
+      
+      const productsMap = new Map();
+      for (const row of rows as any[]) {
+        if (!productsMap.has(row.product_id)) {
+          productsMap.set(row.product_id, {
+            id: row.product_id,
+            name: row.product_name,
+            description: row.product_description,
+            active: row.product_active,
+            prices: []
+          });
+        }
+        if (row.price_id) {
+          productsMap.get(row.product_id).prices.push({
+            id: row.price_id,
+            unit_amount: row.unit_amount,
+            currency: row.currency,
+            recurring: row.recurring,
+            active: row.price_active,
+          });
+        }
+      }
+
+      res.json({ data: Array.from(productsMap.values()) });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch products" });
+    }
+  });
+
   // Leads API
   app.get("/api/leads", async (_req, res) => {
     try {

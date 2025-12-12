@@ -19,11 +19,9 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/">
-          <a className="flex items-center gap-2 font-heading font-bold text-2xl text-primary hover:opacity-90 transition-opacity">
-            <Building2 className="h-8 w-8 text-accent" />
-            <span>Luzza</span>
-          </a>
+        <Link href="/" className="flex items-center gap-2 font-heading font-bold text-2xl text-primary hover:opacity-90 transition-opacity">
+          <Building2 className="h-8 w-8 text-accent" />
+          <span>Luzza</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -42,16 +40,12 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4">
           <ModeToggle />
-          <Link href="/app">
-            <Button variant="ghost" className="font-medium text-muted-foreground hover:text-primary">
-              Log in
-            </Button>
-          </Link>
-          <Link href="/app">
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full px-6">
-              Get Started
-            </Button>
-          </Link>
+          <Button asChild variant="ghost" className="font-medium text-muted-foreground hover:text-primary">
+            <Link href="/app">Log in</Link>
+          </Button>
+          <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full px-6">
+            <Link href="/signup">Get Started</Link>
+          </Button>
         </div>
 
         {/* Mobile Nav */}
@@ -76,16 +70,12 @@ export function Navbar() {
                   </a>
                 ))}
                 <div className="flex flex-col gap-3 mt-4">
-                  <Link href="/app">
-                    <Button variant="outline" className="w-full justify-center">
-                      Log in
-                    </Button>
-                  </Link>
-                  <Link href="/app">
-                    <Button className="w-full justify-center bg-primary text-primary-foreground">
-                      Get Started
-                    </Button>
-                  </Link>
+                  <Button asChild variant="outline" className="w-full justify-center">
+                    <Link href="/app">Log in</Link>
+                  </Button>
+                  <Button asChild className="w-full justify-center bg-primary text-primary-foreground">
+                    <Link href="/signup">Get Started</Link>
+                  </Button>
                 </div>
               </div>
             </SheetContent>

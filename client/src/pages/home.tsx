@@ -34,14 +34,14 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col font-sans">
+    <div className="min-h-screen flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="relative min-h-[90vh] flex items-center pt-20 pb-20 overflow-hidden">
           {/* Background Image */}
-          <div className="absolute inset-0 -z-20">
+          <div className="absolute inset-0">
             <img 
               src={heroBg} 
               alt="Modern Office Building" 
@@ -50,7 +50,7 @@ export default function Home() {
           </div>
           
           {/* Gradient Overlay for Readability */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/30"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/30"></div>
 
           <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">

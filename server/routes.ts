@@ -9,11 +9,47 @@ function hashPassword(password: string): string {
   return bcrypt.createHash('sha256').update(password).digest('hex');
 }
 
-const PLAN_PRICES: Record<string, { monthly: number; name: string }> = {
+const PLAN_INFO: Record<string, { monthly: number; name: string }> = {
   starter: { monthly: 9700, name: 'Starter' },
   professional: { monthly: 19700, name: 'Professional' },
   enterprise: { monthly: 49700, name: 'Enterprise' },
 };
+
+async function getOrCreatePriceForPlan(stripe: any, plan: string): Promise<string> {
+  const prices = await stripe.prices.search({
+    query: `metadata['plan']:'${plan}' active:'true'`,
+  });
+
+  if (prices.data.length > 0) {
+    return prices.data[0].id;
+  }
+
+  const planInfo = PLAN_INFO[plan];
+  const products = await stripe.products.search({
+    query: `metadata['plan']:'${plan}'`,
+  });
+
+  let productId: string;
+  if (products.data.length > 0) {
+    productId = products.data[0].id;
+  } else {
+    const product = await stripe.products.create({
+      name: `Luzza ${planInfo.name}`,
+      metadata: { plan },
+    });
+    productId = product.id;
+  }
+
+  const price = await stripe.prices.create({
+    product: productId,
+    unit_amount: planInfo.monthly,
+    currency: 'brl',
+    recurring: { interval: 'month' },
+    metadata: { plan },
+  });
+
+  return price.id;
+}
 
 export async function registerRoutes(
   httpServer: Server,
@@ -62,25 +98,13 @@ export async function registerRoutes(
         plan: validatedData.plan,
       });
 
-      const planInfo = PLAN_PRICES[validatedData.plan];
-      
-      const product = await stripe.products.create({
-        name: `Luzza ${planInfo.name}`,
-        metadata: { plan: validatedData.plan },
-      });
-
-      const price = await stripe.prices.create({
-        product: product.id,
-        unit_amount: planInfo.monthly,
-        currency: 'brl',
-        recurring: { interval: 'month' },
-      });
+      const priceId = await getOrCreatePriceForPlan(stripe, validatedData.plan);
 
       const baseUrl = `${req.protocol}://${req.get('host')}`;
       const session = await stripe.checkout.sessions.create({
         customer: customer.id,
         payment_method_types: ['card'],
-        line_items: [{ price: price.id, quantity: 1 }],
+        line_items: [{ price: priceId, quantity: 1 }],
         mode: 'subscription',
         success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${baseUrl}/signup?canceled=true`,

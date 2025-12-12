@@ -6,7 +6,12 @@ import { z } from "zod";
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
+  email: text("email").notNull().unique(),
   password: text("password").notNull(),
+  stripeCustomerId: text("stripe_customer_id"),
+  stripeSubscriptionId: text("stripe_subscription_id"),
+  plan: text("plan").default("free"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const leads = pgTable("leads", {
@@ -44,7 +49,15 @@ export const conversations = pgTable("conversations", {
 
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
+  email: true,
   password: true,
+});
+
+export const signupSchema = z.object({
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  plan: z.enum(["starter", "professional", "enterprise"]),
 });
 
 export const insertLeadSchema = createInsertSchema(leads).omit({

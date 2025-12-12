@@ -39,7 +39,7 @@ export default function Home() {
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative min-h-[90vh] flex items-center pt-20 pb-20 overflow-hidden">
+        <section className="relative min-h-screen flex items-center pt-20 pb-20 overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0">
             <img 

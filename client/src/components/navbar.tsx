@@ -42,12 +42,16 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4">
           <ModeToggle />
-          <Button variant="ghost" className="font-medium text-muted-foreground hover:text-primary">
-            Log in
-          </Button>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full px-6">
-            Get Started
-          </Button>
+          <Link href="/app">
+            <Button variant="ghost" className="font-medium text-muted-foreground hover:text-primary">
+              Log in
+            </Button>
+          </Link>
+          <Link href="/app">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full px-6">
+              Get Started
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Nav */}
@@ -72,12 +76,16 @@ export function Navbar() {
                   </a>
                 ))}
                 <div className="flex flex-col gap-3 mt-4">
-                  <Button variant="outline" className="w-full justify-center">
-                    Log in
-                  </Button>
-                  <Button className="w-full justify-center bg-primary text-primary-foreground">
-                    Get Started
-                  </Button>
+                  <Link href="/app">
+                    <Button variant="outline" className="w-full justify-center">
+                      Log in
+                    </Button>
+                  </Link>
+                  <Link href="/app">
+                    <Button className="w-full justify-center bg-primary text-primary-foreground">
+                      Get Started
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </SheetContent>

@@ -2,10 +2,13 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Bot, Calendar, BarChart3, ArrowRight, CheckCircle2, MessageSquare, Check } from "lucide-react";
+import { Bot, Calendar, BarChart3, ArrowRight, CheckCircle2, MessageSquare, Check, Quote } from "lucide-react";
 import { motion } from "framer-motion";
 import heroBg from "@assets/generated_images/modern_glass_office_building_hero_background.png";
 import robotImage from "@assets/generated_images/cute_3d_robot_character.png";
+import testimonial1 from "@assets/generated_images/professional_headshot_of_a_female_real_estate_agent.png";
+import testimonial2 from "@assets/generated_images/professional_headshot_of_a_male_agency_owner.png";
+import testimonial3 from "@assets/generated_images/professional_headshot_of_a_young_male_broker.png";
 
 export default function Home() {
   const fadeIn = {
@@ -196,6 +199,70 @@ export default function Home() {
                   <p className="text-muted-foreground leading-relaxed">
                     Track every interaction, visualize your sales pipeline, and never let a potential deal slip through the cracks again.
                   </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section className="py-24 bg-slate-50 dark:bg-slate-900/50">
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
+                Trusted by top <span className="text-primary">agencies</span>
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                See how Luzza is transforming real estate businesses across the country.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card className="border-none shadow-sm hover:shadow-md transition-shadow h-full bg-card">
+                <CardContent className="p-8 flex flex-col h-full">
+                  <Quote className="h-8 w-8 text-primary/20 mb-6" />
+                  <p className="text-muted-foreground mb-6 flex-grow leading-relaxed">
+                    "Luzza's AI SDR has completely changed how we handle leads. We're booking 3x more appointments without hiring extra staff. It's like having a 24/7 sales team."
+                  </p>
+                  <div className="flex items-center gap-4 mt-auto">
+                    <img src={testimonial1} alt="Sarah Jenkins" className="w-12 h-12 rounded-full object-cover border-2 border-primary/10" />
+                    <div>
+                      <p className="font-bold text-sm">Sarah Jenkins</p>
+                      <p className="text-xs text-muted-foreground">Top Agent, Urban Living</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-none shadow-sm hover:shadow-md transition-shadow h-full bg-card">
+                <CardContent className="p-8 flex flex-col h-full">
+                  <Quote className="h-8 w-8 text-primary/20 mb-6" />
+                  <p className="text-muted-foreground mb-6 flex-grow leading-relaxed">
+                    "The calendar sync feature is a lifesaver. No more double bookings or missed viewings. My brokers can focus on closing deals instead of managing schedules."
+                  </p>
+                  <div className="flex items-center gap-4 mt-auto">
+                    <img src={testimonial2} alt="Michael Chen" className="w-12 h-12 rounded-full object-cover border-2 border-primary/10" />
+                    <div>
+                      <p className="font-bold text-sm">Michael Chen</p>
+                      <p className="text-xs text-muted-foreground">Founder, Chen Realty Group</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-none shadow-sm hover:shadow-md transition-shadow h-full bg-card">
+                <CardContent className="p-8 flex flex-col h-full">
+                  <Quote className="h-8 w-8 text-primary/20 mb-6" />
+                  <p className="text-muted-foreground mb-6 flex-grow leading-relaxed">
+                    "I was skeptical about another CRM, but Luzza is different. It actually helps me sell. The automated follow-ups have saved me countless hours every week."
+                  </p>
+                  <div className="flex items-center gap-4 mt-auto">
+                    <img src={testimonial3} alt="David Ross" className="w-12 h-12 rounded-full object-cover border-2 border-primary/10" />
+                    <div>
+                      <p className="font-bold text-sm">David Ross</p>
+                      <p className="text-xs text-muted-foreground">Senior Broker, Skyline Properties</p>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </div>

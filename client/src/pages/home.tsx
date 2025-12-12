@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -77,10 +78,12 @@ export default function Home() {
                 </motion.p>
                 
                 <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white border-none font-semibold rounded-full px-8 h-14 text-lg shadow-xl shadow-primary/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
-                    Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+                  <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white border-none font-semibold rounded-full px-8 h-14 text-lg shadow-xl shadow-primary/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all" data-testid="button-start-trial">
+                    <Link href="/signup">
+                      Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 font-semibold rounded-full px-8 h-14 text-lg">
+                  <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 font-semibold rounded-full px-8 h-14 text-lg" data-testid="button-book-demo">
                     Book Demo
                   </Button>
                 </motion.div>

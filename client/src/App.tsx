@@ -6,14 +6,17 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import Signup from "@/pages/signup";
+import CheckoutSuccess from "@/pages/checkout-success";
 import DashboardOverview from "@/pages/dashboard/overview";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/signup" component={Signup} />
+      <Route path="/checkout/success" component={CheckoutSuccess} />
       <Route path="/app" component={DashboardOverview} />
-      {/* Placeholder routes for now */}
       <Route path="/app/crm" component={DashboardOverview} />
       <Route path="/app/calendar" component={DashboardOverview} />
       <Route path="/app/sdr" component={DashboardOverview} />

@@ -34,12 +34,12 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans">
+    <div className="min-h-screen flex flex-col font-sans bg-slate-50 dark:bg-slate-900">
       <Navbar />
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center pt-20 pb-20 overflow-hidden">
+        <section className="relative min-h-[100vh] flex items-center pt-20 pb-0 overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0">
             <img 

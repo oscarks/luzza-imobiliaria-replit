@@ -41,13 +41,10 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative min-h-[100vh] flex items-center pt-20 pb-0 overflow-hidden">
           {/* Background Image */}
-          <div className="absolute inset-0">
-            <img 
-              src={heroBg} 
-              alt="Modern Office Building" 
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${heroBg})` }}
+          />
           
           {/* Gradient Overlay for Readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/30"></div>
